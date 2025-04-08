@@ -7,20 +7,30 @@
   <title>Aquaticat - Changing the world, one design at a time.</title>
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/gutenberg.min.css" media="print">
+
+  <!-- Font preloading -->
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/InterVariable-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/MonaspaceNeonVarVF[wght,wdth,slnt].woff2" as="font" type="font/woff2" crossorigin>
 </head>
 
+<!-- radial-gradients is not included in Bootstrap -->
+
 <body class="radial-gradients">
+
+  <!-- no-print is a class used by the Gutenberg 3p stylesheet, signaling not to include the element when printing.
+   backdrop-filter-blur is not included in Bootstrap -->
   <header class="siteHeader navbar bg-light bg-opacity-50 shadow-sm backdrop-filter-blur no-print">
+
+    <!-- Use relative links for GitHub Pages compatibility.
+     Add utility classes to get the desired styling without adding stuff to the navbar-brand class. -->
     <a href="./" class="siteIdentity navbar-brand font-monospace d-flex gap-2 text-primary">
       <img src="assets/icon.svg" alt="octahedron with gradients" width="32">
       Aquaticat
     </a>
     <nav class="siteLinks">
       <ul class="navbar-nav flex-row gap-3">
-        <li class="nav-item">
+        <li class="nav-item flex-row">
           <a class="siteLink__search nav-link" href="./search">
             Search
             <img src="assets/search.svg" alt="">
@@ -35,10 +45,16 @@
       </ul>
     </nav>
   </header>
+
   <main>
+
+    <!-- Set correct padding.
+     Modify Bootstrap Sass map to add the right padding levels. -->
     <section class="hero d-flex flex-column align-items-center px-3 py-5 py-xl-6r">
-      <h1 class="max-inline-size-text min-inline-size-text fst-italic fw-extra-bold">Changing the World,<br>One <span
-          class="highlight text-primary">Design</span> at a Time</h1>
+      <h1 class="max-inline-size-text min-inline-size-text fst-italic fw-extra-bold fs-1 text-center">Changing the
+        World,<br>One
+        <span class="highlight text-primary">Design</span> at a Time
+      </h1>
       <p class="max-inline-size-text min-inline-size-text">I am an aspiring designer who is passionate about UI/UX
         Design
         and Web
@@ -46,27 +62,33 @@
         from that, I’m also
         involved in some social causes. I believe in the power of designs to change the world. I hope to have more
         examples to write here soon.</p>
-      <a href="#Contact_Me" class="btn btn-primary bg-primary bg-gradient">Contact
+      <a href="#Contact_Me" class="btn btn-primary bg-primary bg-gradient neumorphism-m">Contact
         Me</a>
     </section>
-    <section class="recentPosts">
-      <h2>Recent Posts</h2>
-      <ul>
-        <li class="recentPost post card backdrop-filter-blur neumorphism-m">
-          <h3 class="card-title">Black and White</h3>
-          <p class="card-text">Pure black and white images or designs just have that nice feel to them.</p>
+    <section class="recentPosts container-xxl">
+      <h2 class="fw-bold mb-2r fs-2">Recent Posts</h2>
+
+      <!-- Using experimental CSS grid: https://getbootstrap.com/docs/5.3/layout/css-grid/ -->
+      <ul class="grid p-0">
+
+        <!-- region Black and White -->
+        <li class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-sm-none">
+          <div class="card-body">
+            <h3 class="card-title fs-3">Black and White</h3>
+            <p class="card-text">Pure black and white images or designs just have that nice feel to them.</p>
+          </div>
           <div class="overlaidImage position-relative">
             <img src="images/wolf.png" class="card-img" alt="head of a wolf drawn in black and white">
             <div class="card-img-overlay bg-gradient">
-              <ul class="tags">
-                <li>
-                  <a href="./search#first">First</a>
+              <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+                <li class="list-group-item">
+                  <a href="./search#first" class="text-primary text-decoration-none fs-5 fw-bold">#first</a>
                 </li>
-                <li>
-                  <a href="./search#example">Example</a>
+                <li class="list-group-item">
+                  <a href="./search#example" class="text-primary text-decoration-none fs-5 fw-bold">#example</a>
                 </li>
               </ul>
-              <div class="times">
+              <div class="times text-secondary">
                 <time datetime="2025-02-01">Feb 01, 2025</time>
                 -
                 <time datetime="2025-02-01">Feb 01, 2025</time>
@@ -74,9 +96,226 @@
             </div>
           </div>
         </li>
+
+        <li
+          class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-none d-sm-flex flex-row min-block-size-card">
+          <div class="card-body py-4">
+            <h3 class="card-title fs-3">Black and White</h3>
+            <p class="card-text">Pure black and white images or designs just have that nice feel to them.</p>
+            <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+              <li class="list-group-item">
+                <a href="./search#first" class="text-primary text-decoration-none fs-5 fw-bold">#first</a>
+              </li>
+              <li class="list-group-item">
+                <a href="./search#example" class="text-primary text-decoration-none fs-5 fw-bold">#example</a>
+              </li>
+            </ul>
+            <div class="times text-secondary">
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+              -
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+            </div>
+          </div>
+          <img src="images/wolf.png" class="h-100 w-auto rounded-end" alt="head of a wolf drawn in black and white">
+        </li>
+
+        <!-- endregion Black and White -->
+
+        <!-- region Things to do for this website -->
+        <li class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-sm-none">
+          <div class="card-body">
+            <h3 class="card-title fs-3">Things to do for this website</h3>
+            <p class="card-text">Things to do and to fix for this website. This website was hastily constructed. Efforts
+              need to be invested to polish it.</p>
+          </div>
+          <div class="overlaidImage position-relative">
+            <img src="images/slinky.png" class="card-img" alt="slinky on table">
+            <div class="card-img-overlay bg-gradient">
+              <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+                <li class="list-group-item">
+                  <a href="./search#meta" class="text-primary text-decoration-none fs-5 fw-bold">#meta</a>
+              </ul>
+              <div class="times text-secondary">
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+                -
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-none d-sm-flex flex-row min-block-size-card">
+          <div class="card-body py-4">
+            <h3 class="card-title fs-3">Things to do for this website</h3>
+            <p class="card-text">Things to do and to fix for this website. This website was hastily constructed. Efforts
+              need to be invested to polish it.</p>
+            <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+              <li class="list-group-item">
+                <a href="./search#meta" class="text-primary text-decoration-none fs-5 fw-bold">#meta</a>
+              </li>
+            </ul>
+            <div class="times text-secondary">
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+              -
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+            </div>
+          </div>
+          <img src="images/slinky.png" class="h-100 w-auto rounded-end" alt="slinky on table">
+        </li>
+
+        <!-- endregion Things to do for this website-->
+
+        <!-- region Photos of some K9 glass -->
+        <li class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-sm-none">
+          <div class="card-body">
+            <h3 class="card-title fs-3">Photos of some K9 glass</h3>
+            <p class="card-text">The transparency creates a nice effect.</p>
+          </div>
+          <div class="overlaidImage position-relative">
+            <img src="images/glass-house.png" class="card-img" alt="a toy house made of glass">
+            <div class="card-img-overlay bg-gradient">
+              <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+                <li class="list-group-item">
+                  <a href="./search#photography" class="text-primary text-decoration-none fs-5 fw-bold">#photography</a>
+              </ul>
+              <div class="times text-secondary">
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+                -
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-none d-sm-flex flex-row min-block-size-card">
+          <div class="card-body py-4">
+            <h3 class="card-title fs-3">Photos of some K9 glass</h3>
+            <p class="card-text">The transparency creates a nice effect.</p>
+            <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+              <li class="list-group-item">
+                <a href="./search#photography" class="text-primary text-decoration-none fs-5 fw-bold">#photography</a>
+              </li>
+            </ul>
+            <div class="times text-secondary">
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+              -
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+            </div>
+          </div>
+          <img src="images/glass-house.png" class="h-100 w-auto rounded-end" alt="a toy house made of glass">
+        </li>
+
+        <!-- endregion Photos of some K9 glass -->
+
+        <!-- region Resources for learning frontend development -->
+        <li class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-sm-none">
+          <div class="card-body">
+            <h3 class="card-title fs-3">Resources for learning frontend development</h3>
+            <p class="card-text">Books, articles, people. On HTML, CSS, JavaScript, functional programming, a11y, and
+              more.</p>
+          </div>
+          <div class="overlaidImage position-relative">
+            <img src="images/glass-rainbow.png" class="card-img"
+              alt="light shining through glass, creating a rainbow effect">
+            <div class="card-img-overlay bg-gradient">
+              <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+                <li class="list-group-item">
+                  <a href="./search#web" class="text-primary text-decoration-none fs-5 fw-bold">#web</a>
+              </ul>
+              <div class="times text-secondary">
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+                -
+                <time datetime="2025-02-01">Feb 01, 2025</time>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="recentPost post card backdrop-filter-blur neumorphism-m g-col-12 g-col-lg-6 d-none d-sm-flex flex-row min-block-size-card">
+          <div class="card-body py-4">
+            <h3 class="card-title fs-3">Resources for learning frontend development</h3>
+            <p class="card-text">Books, articles, people. On HTML, CSS, JavaScript, functional programming, a11y, and
+              more.</p>
+            <ul class="tags text-primary list-group list-group-horizontal gap-1r">
+              <li class="list-group-item">
+                <a href="./search#web" class="text-primary text-decoration-none fs-5 fw-bold">#web</a>
+              </li>
+            </ul>
+            <div class="times text-secondary">
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+              -
+              <time datetime="2025-02-01">Feb 01, 2025</time>
+            </div>
+          </div>
+          <img src="images/glass-rainbow.png" class="h-100 w-auto rounded-end"
+            alt="light shining through glass, creating a rainbow effect">
+        </li>
+
+        <!-- endregion Photos of some K9 glass -->
       </ul>
     </section>
   </main>
+
+  <footer id="Contact_Me" class="bg-body border-top border-primary border-8">
+    <form class="container-xxl py-2r">
+      <fieldset class="d-flex flex-column gap-1r">
+        <legend>
+          <h2 class="fw-bold fs-2">Contact Me</h2>
+        </legend>
+        <div class="grid">
+
+          <div class="g-col-12 g-col-md-6">
+            <label for="name_position" class="form-label fs-4 fw-bold">Name/Position</label>
+            <input type="text" id="name_position"
+              class="form-control neumorphism-m-inset min-block-size-input fw-bold border-4 fs-5"
+              placeholder="eg: Anonymous Reader">
+          </div>
+          <div class="g-col-12 g-col-md-6">
+            <label for="email" class="form-label fs-4 fw-bold">Email</label>
+            <input type="email" id="email"
+              class="form-control neumorphism-m-inset min-block-size-input fw-bold border-4 fs-5"
+              placeholder="eg: reader@example.com">
+          </div>
+          <div class="g-col-12">
+            <label for="message" class="form-label fs-4 fw-bold">Message</label>
+            <textarea id="message" rows="2"
+              class="form-control neumorphism-m-inset min-block-size-input fw-bold border-4 fs-5"
+              placeholder="eg: reader@example.com"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary bg-primary bg-gradient neumorphism-m align-self-center">Send Your
+          Message</button>
+      </fieldset>
+    </form>
+    <header class="siteHeader navbar bg-light bg-opacity-50 shadow-sm backdrop-filter-blur no-print">
+
+      <!-- Use relative links for GitHub Pages compatibility.
+       Add utility classes to get the desired styling without adding stuff to the navbar-brand class. -->
+      <a href="./" class="siteIdentity navbar-brand font-monospace d-flex gap-2 text-primary">
+        <img src="assets/icon.svg" alt="octahedron with gradients" width="32">
+        Aquaticat
+      </a>
+      <nav class="siteLinks">
+        <ul class="navbar-nav flex-row gap-3">
+          <li class="nav-item flex-row">
+            <a class="siteLink__search nav-link" href="./search">
+              Search
+              <img src="assets/search.svg" alt="">
+            </a>
+          </li>
+          <li class="nav-item flex-row">
+            <a class="siteLink__search nav-link" href="./about">
+              About
+              <img src="assets/about.svg" alt="">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  </footer>
 </body>
 
 </html>
